@@ -1,0 +1,75 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.ppis.controllers.ScreeningsController"
+      styleClass="content-root">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <!-- Filter Row -->
+    <Label styleClass="label-subtitle" text="Filter Screenings">
+        <font>
+            <Font name="System Bold" size="18.0" />
+        </font>
+    </Label>
+    <HBox spacing="10.0"> 
+        <Label text="Movie:"/>
+        <ComboBox fx:id="movieFilter" promptText="All Movies"/>
+        <Label text="Hall:"/>
+        <ComboBox fx:id="hallFilter" promptText="All Halls"/>
+        <Label text="Status:"/>
+        <ComboBox fx:id="statusFilter" promptText="All Statuses"/>
+        <Button text="Apply" onAction="#handleApplyFilters"/>
+        <Button text="Clear" onAction="#handleClearFilters"/>
+    </HBox>
+    <HBox>
+        <Label text="Date from:"/>
+        <DatePicker fx:id="dateFilterFrom"/>
+        <Label text=" to: "/>
+        <DatePicker fx:id="dateFilterTo"/>
+    </HBox>
+
+    <!-- Action Buttons -->
+    <Label styleClass="label-subtitle" text="Quick Actions">
+        <font>
+            <Font name="System Bold" size="18.0" />
+        </font>
+    </Label>
+    <HBox spacing="10.0">
+        <Button text="Add Screening" styleClass="button-primary" onAction="#handleAddProjection"/>
+        <Button text="Cancel Selected" styleClass="button-danger" onAction="#handleCancelProjection"/>
+        <Button text="Export" onAction="#handleExportProjections"/>
+    </HBox>
+
+    <!-- Projections Table -->
+    <TableView fx:id="screeningsTable" prefHeight="400.0">
+        <columns>
+            <TableColumn fx:id="dateColumn" prefWidth="150" text="Date"/>
+            <TableColumn fx:id="timeColumn" prefWidth="120.0" text="Time"/>
+            <TableColumn fx:id="movieColumn" prefWidth="200.0" text="Movie"/>
+            <TableColumn fx:id="hallColumn" prefWidth="120.0" text="Hall"/>
+            <TableColumn fx:id="availableSeatsColumn" prefWidth="120.0" text="Available Seats"/>
+            <TableColumn fx:id="statusColumn" prefWidth="120.0" text="Status"/>
+        </columns>
+    </TableView>
+
+    <!-- Info/Stats Section -->
+    <VBox spacing="10.0">
+        <Label styleClass="label-subtitle" text="Screening Statistics">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        <HBox spacing="20.0">
+            <Label fx:id="totalProjectionsLabel" text="Total Screenings: 0"/>
+            <Label fx:id="todayProjectionsLabel" text="Today: 0"/>
+            <Label fx:id="avgOccupancyLabel" text="Avg. Occupancy: 0%"/>
+        </HBox>
+    </VBox>
+
+</VBox>

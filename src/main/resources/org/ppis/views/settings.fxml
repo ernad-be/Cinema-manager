@@ -1,0 +1,106 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="mainLayout" spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.ppis.controllers.SettingsController">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label text="Settings" styleClass="label-title"> <font> <Font name="System Bold" size="24.0" /> </font> </Label>
+
+    <TitledPane text="Add Customer" expanded="true">
+        <content>
+            <HBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="customerNameField"/>
+
+                <Label text="Surname:"/>
+                <TextField fx:id="customerSurnameField"/>
+
+                <Label text="Phone Number:"/>
+                <TextField fx:id="customerPhoneNumber"/>
+
+                <Button text="Submit" onAction="#handleAddCustomer"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+    <TitledPane text="Add Employee" expanded="true">
+        <content>
+            <HBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="employeeNameField"/>
+
+                <Label text="Surname:"/>
+                <TextField fx:id="employeeSurnameField"/>
+
+                <Label text="Position"/>
+                <TextField fx:id="employeePosition"/>
+
+                <Button text="Submit" onAction="#handleAddEmployee"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+
+    <TitledPane text="Add Actor" expanded="true">
+        <content>
+            <HBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="actorNameField"/>
+
+                <Label text="Surname:"/>
+                <TextField fx:id="actorSurnameField"/>
+
+                <Label text="Birth Date:"/>
+                <TextField fx:id="actorBirthDate"/>
+
+                <Button text="Submit" onAction="#handleAddActor"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+    <TitledPane text="Add Director" expanded="true">
+        <content>
+            <HBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="directorNameField"/>
+
+                <Label text="Surname:"/>
+                <TextField fx:id="directorSurnameField"/>
+
+                <Button text="Submit" onAction="#handleAddDirector"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+    <TitledPane text="Add Distributor" expanded="true">
+        <content>
+            <HBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="distributorNameField"/>
+
+                <Button text="Submit" onAction="#handleAddDistributor"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+    <TitledPane text="Add Genre" expanded="true">
+        <content>
+            <HBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="genreNameField"/>
+
+                <Label text="Short Name:"/>
+                <TextField fx:id="genreShortNameField"/>
+                
+                <Button text="Submit" onAction="#handleAddGenre"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+</VBox>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.ppis.controllers.ScheduleScreeningController">
+
+    <center>
+        <GridPane fx:id="formGrid">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                <ColumnConstraints halignment="LEFT" minWidth="250"/>
+            </columnConstraints>
+
+            <!-- Movie -->
+            <Label text="Movie:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="movieComboBox" promptText="Select Movie"
+                    GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Hall -->
+            <Label text="Hall:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="hallComboBox" promptText="Select Hall"
+                    GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Date -->
+            <Label text="Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="datePicker" 
+                    GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Time -->
+            <Label text="Time:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+            <!-- Buttons -->
+            <HBox spacing="15" alignment="CENTER_RIGHT"
+                  GridPane.rowIndex="4" GridPane.columnIndex="1">
+                <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"/>
+                <Button fx:id="saveButton" text="Save" onAction="#handleSave"/>
+            </HBox>
+        </GridPane>
+    </center>
+</BorderPane>

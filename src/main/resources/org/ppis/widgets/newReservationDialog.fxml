@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.ppis.controllers.NewReservationController">
+
+    <center>
+        <GridPane fx:id="formGrid">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="150"/>
+                <ColumnConstraints halignment="LEFT" minWidth="150"/>
+            </columnConstraints>
+
+            <!-- Customer -->
+            <TextField fx:id="customerID" promptText="Customer ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="customerName" promptText="Customer Name" GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Empoyee -->
+            <TextField fx:id="employeeID" promptText="Employee ID" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="employeeName" promptText="Employee Name" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Buttons -->
+            <HBox spacing="15" alignment="CENTER_RIGHT"
+                  GridPane.rowIndex="3" GridPane.columnIndex="1">
+                <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"/>
+                <Button fx:id="saveButton" text="Save" onAction="#handleSave"/>
+            </HBox>
+        </GridPane>
+    </center>
+</BorderPane>
+

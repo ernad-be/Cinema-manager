@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.ppis.controllers.AddMovieController">
+
+    <center>
+        <GridPane fx:id="formGrid">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                <ColumnConstraints halignment="LEFT" minWidth="250"/>
+            </columnConstraints>
+
+            <!-- Title -->
+            <Label text="Title:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="titleField" promptText="Enter movie title"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Duration -->
+            <Label text="Duration (min):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="durationField" promptText="120"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- Release Year -->
+            <Label text="Release Year:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="releaseYearField" promptText="2025"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <!-- Genre -->
+            <Label text="Genre:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="genreComboBox" promptText="Select genre"
+                      GridPane.rowIndex="3" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Distributor -->
+            <Label text="Distributor:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="distributorComboBox" promptText="Select distributor"
+                      GridPane.rowIndex="4" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+            <!-- Director -->
+            <Label text="Director:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="directorComboBox" promptText="Select director"
+                      GridPane.rowIndex="5" GridPane.columnIndex="1" maxWidth="Infinity"/>
+                
+            <!-- Poster image -->
+            <Label text="Poster Image:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1" maxWidth="Infinity">
+                <TextField fx:id="posterPathField" promptText="No file chosen" editable="false" maxWidth="Infinity"/>
+                <Button text="..." onAction="#handleBrowse"/>
+            </HBox>
+
+            <!-- Buttons -->
+            <HBox spacing="15" alignment="CENTER_RIGHT"
+                  GridPane.rowIndex="7" GridPane.columnIndex="1">
+                <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"/>
+                <Button fx:id="saveButton" text="Save" onAction="#handleSave"/>
+            </HBox>
+        </GridPane>
+    </center>
+</BorderPane>

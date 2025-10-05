@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+
+<?import javafx.geometry.Insets?> 
+<?import javafx.scene.control.*?> 
+<?import javafx.scene.layout.*?> 
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="mainLayout" spacing="20.0" xmlns="http://javafx.com/javafx" 
+    xmlns:fx="http://javafx.com/fxml" 
+    fx:controller="org.ppis.controllers.DashboardController"> 
+    <padding> 
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/> 
+    </padding>
+    
+    <Label styleClass="label-title" text="Dashboard"> <font> <Font name="System Bold" size="24.0" /> </font> </Label>
+
+    <!-- Statistics Cards Row --> 
+    <HBox spacing="20.0"> 
+        <VBox fx:id="salesCard" prefHeight="100.0" prefWidth="200.0" styleClass="stats-card"> 
+            <padding> 
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /> 
+            </padding> 
+            <Label styleClass="stats-card-title" text="Today's Sales" /> 
+            <Label fx:id="salesValue" styleClass="stats-card-value" text="0" /> 
+        </VBox> 
+        
+        <VBox fx:id="moviesCard" prefHeight="100.0" prefWidth="200.0" styleClass="stats-card"> 
+            <padding> 
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /> 
+            </padding> 
+            <Label styleClass="stats-card-title" text="Active Movies" /> 
+            <Label fx:id="moviesValue" styleClass="stats-card-value" text="0" /> 
+        </VBox> 
+        
+        <VBox fx:id="ticketsCard" prefHeight="100.0" prefWidth="200.0" styleClass="stats-card"> 
+            <padding> 
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /> 
+            </padding> 
+            <Label styleClass="stats-card-title" text="Tickets Sold" /> 
+            <Label fx:id="ticketsValue" styleClass="stats-card-value" text="0" /> 
+        </VBox> 
+
+        <VBox fx:id="occupancyCard" prefHeight="100.0" prefWidth="200.0" styleClass="stats-card"> 
+            <padding> 
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /> 
+            </padding> 
+            <Label styleClass="stats-card-title" text="Occupancy Rate" /> 
+            <Label fx:id="occupancyValue" styleClass="stats-card-value" text="0%" /> 
+        </VBox> 
+    </HBox>
+
+    <!-- Quick Actions -->
+    <VBox spacing="10.0">
+        <Label styleClass="label-subtitle" text="Quick Actions">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <HBox spacing="10.0">
+            <Button onAction="#handleQuickSale" styleClass="button-primary" text="Quick Ticket Sale" />
+            <Button onAction="#handleAddMovie" text="Add New Movie" />
+            <Button onAction="#handleScheduleShow" text="Schedule Show" />
+            <Button onAction="#handleViewReports" styleClass="button-secondary" text="View Reports" />
+        </HBox>
+    </VBox>
+
+    <!-- Today's Projections -->
+    <VBox spacing="10.0">
+        <Label styleClass="label-subtitle" text="Today's Projections">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <TableView fx:id="screeningsTable" prefHeight="300.0">
+            <columns>
+                <TableColumn fx:id="timeColumn" prefWidth="100.0" text="Time" />
+                <TableColumn fx:id="movieColumn" prefWidth="250.0" text="Movie" />
+                <TableColumn fx:id="hallColumn" prefWidth="100.0" text="Hall" />
+                <TableColumn fx:id="availableSeatsColumn" prefWidth="120.0" text="Available Seats" />
+                <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Status" />
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>

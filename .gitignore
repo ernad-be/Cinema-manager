@@ -1,0 +1,49 @@
+# Maven target build directory
+/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+# VSCode
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Compiled class files
+*.class
+
+# Java package files
+*.jar
+*.war
+*.ear
+
+# SQLite database file (generated at runtime, not source)
+*.sqlite
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Generated files
+*.orig
+
+# Ignore coverage reports
+/coverage/
+*.lcov
+
+/data/
+/posters/
